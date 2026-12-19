@@ -56,7 +56,15 @@ Output goes to `~/watch-the-video/<id>/` (or `$WATCH_THE_VIDEO_DIR/<id>/`):
 
 ![Analyzer output for ui-tips.mp4: 18 frames of the signup form in a 6-by-3 contact sheet beside the matching transcript from manifest.md.](docs/images/example-output.png)
 
-Options: `--fps`, `--model`, `--device auto|cuda|cpu`, `--out`, `--cookies-from-browser`. Run `python scripts/analyze.py --help` for details.
+### Options
+
+- **`--fps N`**: how many frames to take per second. Default: 1 per second, and fewer for videos longer than 90 s (about 90 frames in total). Use `--fps 2` or more for videos with fast cuts, where a lot happens within one second.
+- **`--model NAME`**: the Whisper model for the transcript. Default: `large-v3` on a GPU (most accurate) and `small` on the CPU (faster). Other choices include `tiny`, `base`, `medium` and `turbo`. Smaller models are faster but make more mistakes with names, technical terms and accents.
+- **`--device auto|cuda|cpu`**: where the transcription runs. `auto` (default) uses an NVIDIA GPU when CUDA works and falls back to the CPU otherwise. `cuda` forces the GPU and stops with an error if it fails. `cpu` skips the GPU, for example when it is busy with something else.
+- **`--out DIR`**: where the results go. Default: `~/watch-the-video/<id>/`, where `<id>` comes from the link (for example the reel ID) or the file name. You can also set the environment variable `WATCH_THE_VIDEO_DIR` to change the base folder for every run.
+- **`--cookies-from-browser BROWSER`**: reads your login from a browser (`chrome`, `firefox`, `edge`, `safari`, …) for posts that only show when you are logged in. Only use it for posts you are allowed to see. The cookies stay on your machine and are only passed to the downloader.
+
+Run `python scripts/analyze.py --help` for the full list.
 
 ## Notes
 
