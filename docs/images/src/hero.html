@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>watch-the-video</title>
+<link rel="stylesheet" href="art.css">
+<style>
+  main { width: 1280px; height: 640px; }
+  h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 91px;
+    letter-spacing: -.05em;
+    gap: 25px;
+    padding-top: 32px;
+  }
+  h1 svg { width: 91px; height: 84px; margin-top: 11px; }
+  p { margin-top: 10px; text-align: center; font-size: 34px; letter-spacing: -.018em; color: var(--muted); }
+  strong { color: white; font-weight: 600; }
+  .phone {
+    position: absolute;
+    top: 228px;
+    left: 106px;
+    width: 205px;
+    height: 360px;
+    border: 3px solid #b2a5e5;
+    box-shadow: 0 0 60px #ac77ff32, 0 16px 28px #08061780;
+    background: #120e24;
+    border-radius: 36px;
+    padding: 7px;
+    transform: rotate(-6deg);
+  }
+  .phone > svg { border-radius: 26px; }
+  .phone::before {
+    position: absolute;
+    content: "";
+    left: 68px;
+    top: 14px;
+    width: 64px;
+    height: 13px;
+    background: #120e24;
+    border-radius: 20px;
+  }
+  .play { top: 79%; left: 50%; width: 62px; height: 62px; padding: 14px; }
+  .connector { position: absolute; left: 335px; top: 275px; width: 105px; height: 266px; }
+  .frames { position: absolute; left: 461px; top: 241px; width: 374px; height: 329px; }
+  .still time { font-size: 15px; top: 4px; left: 4px; }
+  .speech { position: absolute; left: 877px; top: 236px; width: 353px; }
+  .wave { height: 46px; margin-bottom: 12px; }
+  .quote { font-size: 26px; line-height: 1.24; font-weight: 600; margin-top: 12px; letter-spacing: -.01em; text-wrap: balance; }
+  time { display: block; font-size: 19px; color: var(--lilac); margin-bottom: 2px; }
+</style>
+<main>
+  <h1>
+    <svg viewBox="0 0 92 84" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="#b7a6f3" stroke-width="10" d="M6 35V49M24 20V64"/>
+      <path stroke="#ff8047" stroke-width="12" d="M43 10V74L86 42Z"/>
+    </svg>
+    watch-the-video
+  </h1>
+  <p>Let your AI <strong>actually watch the video,</strong> not just read the caption.</p>
+  <figure class="phone"></figure>
+  <svg class="connector" viewBox="0 0 105 266" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#a495df" stroke-width="3" d="M4 133C68 133 25 16 95 16M4 133C68 133 25 250 95 250"/>
+    <path stroke="#a495df" stroke-width="3" d="M84 5L97 16L84 27M84 239L97 250L84 261"/>
+    <path stroke="#ff8652" stroke-width="5" d="M4 133H97M83 119L97 133L83 147"/>
+  </svg>
+  <div class="frames"></div>
+  <div class="speech">
+    <div class="wave"></div>
+    <div class="quote"><time>0:03.2</time>Use an 8-pixel grid for spacing.</div>
+    <div class="quote"><time>0:07.2</time>Keep one primary button. Make the rest secondary.</div>
+    <div class="quote"><time>0:13.0</time>Set the line height of body text to 1.5.</div>
+  </div>
+</main>
+<script src="signup.js"></script>
+<script src="art.js"></script>
+<script>
+  document.querySelector(".phone").innerHTML = signup(0, true) + play;
+  document.querySelector(".frames").innerHTML = frames([3, 5, 8, 11, 13, 16]);
+  document.querySelector(".wave").innerHTML = wave(48);
+</script>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Caption only versus frames and speech</title>
+<link rel="stylesheet" href="art.css">
+<style>
+  main { padding: 66px 84px; }
+  header { display: flex; align-items: center; gap: 40px; padding-bottom: 44px; border-bottom: 2px solid var(--rule); }
+  .video { width: 264px; height: 149px; border-radius: 18px; flex-shrink: 0; }
+  .timeline { display: none; }
+  h1 { font-size: 54px; }
+  header p { color: var(--muted); margin-top: 10px; font-size: 32px; }
+  .comparison { display: grid; grid-template-columns: 42% 58%; padding-top: 48px; }
+  .without { padding-right: 56px; border-right: 2px solid var(--rule); }
+  .with { padding-left: 64px; }
+  h2 { font-size: 46px; margin-bottom: 12px; }
+  .with h2 { color: #ff905f; }
+  .source { font-size: 28px; color: var(--lilac); margin-bottom: 26px; }
+  .without blockquote { margin: 0; line-height: 1.48; color: #ded9f2; font-size: 37px; text-wrap: balance; }
+  .step { display: grid; grid-template-columns: 144px auto; align-items: baseline; line-height: 1.25; font-size: 31px; font-weight: 600; }
+  .step + .step { margin-top: 23px; }
+  .edit { grid-column: 2; margin-top: 4px; font-size: 26px; }
+  time { font-size: 26px; }
+</style>
+<main>
+  <header>
+    <figure class="still video"></figure>
+    <div>
+      <h1>Apply this reel to my signup form.</h1>
+      <p>Video caption: “3 quick UI fixes 🔥”</p>
+    </div>
+  </header>
+  <div class="comparison">
+    <div class="without">
+      <h2>Without</h2>
+      <p class="source">Caption only</p>
+      <blockquote>“It’s probably about whitespace and colors. Try adding more padding.”</blockquote>
+    </div>
+    <div class="with">
+      <h2>With watch-the-video</h2>
+      <p class="source">Frames + speech · Changes to SignupForm</p>
+      <div class="step"><time>[0:03.2]</time>Use an 8px grid for spacing.
+        <div class="edit">gap: <del>12px</del> <span>→</span> <ins>16px</ins></div>
+      </div>
+      <div class="step"><time>[0:07.2]</time>Keep “Sign up” primary, “Cancel” secondary.
+        <div class="edit"><del>variant="primary"</del> <span>→</span> <ins>variant="secondary"</ins></div>
+      </div>
+      <div class="step"><time>[0:13.0]</time>Set the body text line height to 1.5.
+        <div class="edit">line-height: <del>1.2</del> <span>→</span> <ins>1.5</ins></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="signup.js"></script>
+<script src="art.js"></script>
+<script>document.querySelector(".video").innerHTML = signup(0) + play;</script>
+</html>

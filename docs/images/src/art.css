@@ -1,0 +1,81 @@
+:root {
+  --hot: #ff8652;
+  --lilac: #baadef;
+  --muted: #c6c0dc;
+  --rule: #9c8fd646;
+  --mono: "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, figure { margin: 0; }
+body {
+  background: #100f20;
+  color: #f9f8ff;
+  font: 500 30px/1.35 "Segoe UI", sans-serif;
+}
+main {
+  position: relative;
+  overflow: hidden;
+  width: 1600px;
+  height: 800px;
+  background:
+    radial-gradient(ellipse at center, transparent 42%, #08091b85 100%),
+    radial-gradient(ellipse at 27% 50%, #352957 0%, transparent 56%),
+    radial-gradient(ellipse at 87% 63%, #282145, transparent 62%),
+    #16142b;
+}
+h1, h2 { font-weight: 700; letter-spacing: -.035em; line-height: 1.15; }
+svg { display: block; width: 100%; height: 100%; }
+time { color: var(--hot); font: 600 1em var(--mono); }
+.frames { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.still { position: relative; overflow: hidden; border-radius: 10px; }
+.still > svg { position: absolute; inset: 0; }
+.still time {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  color: #ffea72;
+  font-size: 17px;
+  border-radius: 4px;
+  padding: 1px 5px 2px;
+  background: #110b22d9;
+}
+.play {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  left: 23%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid #ffffffb3;
+  background: #19132b9e;
+  box-shadow: 0 5px 30px #21112b40;
+  padding: 16px;
+}
+.video .play { width: 17%; height: auto; aspect-ratio: 1; padding: 3.5%; }
+.video .timeline { bottom: 5%; }
+.edit { font: 25px/1.3 var(--mono); white-space: nowrap; }
+.edit del { color: var(--muted); text-decoration: none; }
+.edit ins { color: #ffe1cc; text-decoration: none; }
+.edit span { color: var(--hot); }
+.timeline {
+  position: absolute;
+  left: 10%;
+  width: 80%;
+  height: 4px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--hot) 64%, #ffffff69 64%);
+  bottom: 22px;
+}
+.timeline::after {
+  content: "";
+  position: absolute;
+  background: white;
+  width: 10px;
+  height: 10px;
+  top: -3px;
+  left: 62%;
+  border-radius: 50%;
+}
+.wave { display: flex; align-items: center; justify-content: space-between; }
+.wave i { background: var(--hot); width: 4px; border-radius: 6px; }

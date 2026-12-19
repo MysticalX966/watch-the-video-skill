@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Analyzer output for ui-tips.mp4</title>
+<link rel="stylesheet" href="art.css">
+<style>
+  main {
+    width: 1680px;
+    height: 700px;
+    display: grid;
+    grid-template-columns: 975px 537px;
+    grid-template-rows: 84px 516px;
+    column-gap: 48px;
+    padding: 50px 60px;
+  }
+  header { grid-column: 1/-1; display: flex; align-items: baseline; gap: 36px; }
+  h1 { font-size: 52px; }
+  header p { color: var(--muted); font-size: 29px; }
+  h2 {
+    font: 600 33px var(--mono);
+    color: var(--lilac);
+    height: 76px;
+    display: flex;
+    gap: 17px;
+    align-items: center;
+  }
+  h2 svg { width: 36px; height: 36px; }
+  .sheet {
+    width: 975px;
+    height: 273px;
+    /* Use the analyzer's JPEG for export. After cleanup the same pixels
+       are available in the published PNG, without storing a second sheet. */
+    background: url("../../../.tmp/run/sheet_01.jpg") center/100% 100% no-repeat,
+                url("../example-output.png") -60px -290px no-repeat;
+  }
+  section:first-of-type { padding-top: 80px; }
+  .segment { padding: 12px 0; }
+  .segment + .segment { border-top: 2px solid var(--rule); }
+  time { font-size: 24px; margin-bottom: 5px; }
+  .segment p { font-size: 27px; font-weight: 500; line-height: 1.24; text-wrap: balance; }
+</style>
+<main>
+  <header>
+    <h1>ui-tips.mp4</h1>
+    <p>18.0 s &nbsp; · &nbsp; 1920 × 1080 &nbsp; · &nbsp; 18 frames at 1 fps &nbsp; · &nbsp; English audio</p>
+  </header>
+  <section>
+    <h2>
+      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3">
+        <rect x="2" y="2" width="32" height="32" rx="4"/><path d="M2 18H34M18 2V34"/>
+      </svg>
+      sheet_01.jpg
+    </h2>
+    <div class="sheet"></div>
+  </section>
+  <section>
+    <h2>
+      <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+        <path d="M6 2H22L31 11V34H6ZM22 2V11H31M11 18H26M11 25H23"/>
+      </svg>
+      manifest.md
+    </h2>
+    <div class="segment"><time>[0.0–3.2 s]</time><p>Here are three quick UI fixes.</p></div>
+    <div class="segment"><time>[3.2–7.2 s]</time><p>1. Use an 8-pixel grid for spacing.</p></div>
+    <div class="segment"><time>[7.2–13.0 s]</time><p>2. Keep one primary button. Make the rest secondary.</p></div>
+    <div class="segment"><time>[13.0–18.0 s]</time><p>3. Set the line height of body text to 1.5.</p></div>
+  </section>
+</main>
+</html>
