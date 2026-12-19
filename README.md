@@ -19,12 +19,12 @@ Works with Claude Code, Codex and other agents that load `SKILL.md` skills.
 Paste this into Claude Code or Codex:
 
 ```text
-Install the skill from https://github.com/MysticalX966/watch-the-video
+Install the skill from https://github.com/MysticalX966/watch-the-video-skill
 ```
 
 The agent clones the repo into its skills folder, installs the Python packages and checks for ffmpeg. Then start a new session and paste a video link.
 
-> **For the agent doing the install:** run `git clone https://github.com/MysticalX966/watch-the-video ~/.claude/skills/watch-the-video` (Codex: `~/.codex/skills/watch-the-video`), then `pip install -r requirements.txt` in that folder, then check `ffmpeg -version` and `ffprobe -version`. If ffmpeg is missing, tell the user how to install it for their system (for example `winget install Gyan.FFmpeg`, `brew install ffmpeg` or `sudo apt install ffmpeg`) and ask before installing system packages.
+> **For the agent doing the install:** run `git clone https://github.com/MysticalX966/watch-the-video-skill ~/.claude/skills/watch-the-video` (Codex: `~/.codex/skills/watch-the-video`), then `pip install -r requirements.txt` in that folder, then check `ffmpeg -version` and `ffprobe -version`. If ffmpeg is missing, tell the user how to install it for their system (for example `winget install Gyan.FFmpeg`, `brew install ffmpeg` or `sudo apt install ffmpeg`) and ask before installing system packages.
 
 ### By hand
 
